@@ -7,10 +7,46 @@
 header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header{padding:28px 0;font-size:15px}header b{font-size:19px}a{color:#006550;font-weight:750;text-underline-offset:4px}h1{font-size:clamp(36px,7.8vw,68px);line-height:1.02;letter-spacing:-.05em;margin:.15em 0;color:#692f30}p{margin:8px 0 16px}article{display:flex;align-items:center;gap:36px;padding:42px 34px;border-radius:35px;background:#ffdec6}article svg{width:32%;flex-shrink:0;border-radius:23%}small{color:#843a35;font-weight:800;letter-spacing:.05em}h2{line-height:1.3;font-size:23px;margin:0 0 12px}
 section{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}section div{border-top:3px solid #edb4a2;padding:20px 4px}section div+div{border-color:#77c1ac}footer{border-top:1px solid #eed2bf;padding-top:22px;font-size:15px}
 @media(max-width:620px){main{padding:0 17px 32px}article{flex-direction:column;text-align:center;padding:23px 20px 14px;gap:15px}article svg{width:145px}section{grid-template-columns:1fr;gap:0}header{padding:20px 0}section div{padding:17px 6px}header b{font-size:16px}nav{gap:10px}}
+#inviteCard{max-width:530px;box-shadow:0 5px 0 #f0be9e;margin:0 auto 34px;background:#fffefa;border:2px solid #642d33;border-radius:28px;overflow:hidden;word-break:normal;overflow-wrap:anywhere}
+#inviteCard:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+.inviteHead{display:flex;gap:15px;align-items:center;padding:18px 24px;background:#ffe3c3;border-bottom:2px dashed #eab58c}
+.inviteHead svg{width:73px;height:73px;flex-shrink:0;border-radius:23%;box-shadow:0 3px 0 #efbc87}
+#inviteTitle{margin:0;letter-spacing:-.025em;font-size:clamp(21px,5vw,26px);text-wrap:balance}
+.inviteBody{padding:18px 24px 15px}
+#inviteLabel{display:block;color:#803b3a;font-size:15px;font-weight:750;text-align:center;margin-bottom:6px}
+.inviteRow{display:flex;align-items:center;gap:6px;padding:5px;border:1px solid #efc283;background:#fff5da;border-radius:17px}
+#inviteCode{width:100%;min-width:0;border:0;padding:0;font:800 clamp(20px,5.8vw,28px)/1.6 ui-monospace,monospace;letter-spacing:.08em;text-align:center;background:transparent;color:#4f2a28;user-select:all}
+#inviteCopy,#inviteStore{display:block;text-align:center;border:0;border-radius:13px;font:750 16px/1.35 system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#inviteCopy{flex-shrink:0;padding:11px 17px;background:#9b2048;color:#fff;min-height:45px}
+#inviteResult{font-size:14px;color:#006550;text-align:center;font-weight:700;margin:5px 0 0}
+#inviteCard ol{font-size:16px;line-height:1.5;padding:0;margin:14px 0 17px;list-style:none;counter-reset:instruction}
+#inviteCard li{counter-increment:instruction;position:relative;padding-left:32px;margin-top:8px}
+#inviteCard li:before{content:counter(instruction);position:absolute;left:0;top:0;background:#ffe2c1;color:#763724;font-weight:800;width:24px;font-size:15px;line-height:24px;text-align:center;border-radius:50%}
+#inviteStore{padding:14px 12px;background:#006551;color:white;box-shadow:0 3px 0 #004233}
+#inviteAndroid{display:block;text-align:center;font-size:14px;margin-top:11px;color:#755049}
+#inviteCopy:active,#inviteStore:active{transform:translateY(2px)}
+@media(max-width:390px){.inviteHead{padding:14px;gap:12px}.inviteHead svg{width:58px;height:58px}.inviteBody{padding:14px}.inviteRow{gap:3px}#inviteCopy{padding:9px 10px;font-size:15px}#inviteCode{font-size:clamp(16px,5.6vw,21px);letter-spacing:.035em}}
 </style>
 <main>
 <header><b>푸딩팝 · Pudding Pop!</b><nav><a href="#ko" lang="ko">한국어</a><a href="#en">English</a></nav></header>
-<article><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" stroke-linejoin="round" stroke-linecap="round">
+<aside id="inviteCard" hidden aria-labelledby="inviteTitle">
+  <div class="inviteHead">
+    <svg aria-hidden="true" viewBox="0 0 512 512"><use href="#popIcon"/></svg>
+    <h2 id="inviteTitle"></h2>
+  </div>
+  <div class="inviteBody">
+    <label id="inviteLabel" for="inviteCode"></label>
+    <div class="inviteRow">
+      <input id="inviteCode" readonly dir="ltr" autocomplete="off" spellcheck="false">
+      <button id="inviteCopy" type="button"></button>
+    </div>
+    <p id="inviteResult" role="status"></p>
+    <ol><li id="inviteSetup"></li><li id="inviteRequest"></li></ol>
+    <a id="inviteStore" rel="noreferrer" href="https://apps.apple.com/app/id6847966131"></a>
+    <span id="inviteAndroid"></span>
+  </div>
+</aside>
+<article><svg id="popIcon" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" stroke-linejoin="round" stroke-linecap="round">
   <defs>
     <radialGradient id="sun" cx=".5" cy=".42" r=".73">
       <stop stop-color="#fffde0"/>
@@ -111,4 +147,58 @@ section{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}sectio
 <section>
 <div id="ko" lang="ko"><h2>세 개를 모아 한 상자에</h2><p>접시의 두 푸딩과 같은 맛이 줄 맨 앞에 보이면 자동으로 포장돼요. 그 자리에 다음 맛이 나오면 연쇄가 이어져요.</p><p>일반 주문은 천천히 풀어 보세요. 60초 왕좌전에서는 연쇄로 최고 기록에 도전하세요.</p><a href="https://hyyydggxxmeuhgwdyeal.supabase.co/functions/v1/pudding-info/support">로그인·구매·계정 도움말</a></div>
 <div id="en"><h2>Pack a box of three</h2><p>When two puddings on the tray match one at the front of any column, the box packs itself. The next pudding can start a combo.</p><p>Take your time with regular orders or chase a high score in 60s Crown Chase.</p><a href="https://hyyydggxxmeuhgwdyeal.supabase.co/functions/v1/pudding-info/support">Account &amp; purchase support</a></div></section>
-<footer><span>Internet required · Optional in-app purchases</span><a href="https://hyyydggxxmeuhgwdyeal.supabase.co/functions/v1/pudding-info/privacy">Privacy · 개인정보 처리방침</a></footer></main></html>
+<footer><span>Internet required · Optional in-app purchases</span><a href="https://hyyydggxxmeuhgwdyeal.supabase.co/functions/v1/pudding-info/privacy">Privacy · 개인정보 처리방침</a></footer></main>
+<script>
+(() => {
+  const labels = {
+    "ko": ["푸딩팝에 초대받았어요!","친구 코드","복사","친구 코드를 복사했어요.","코드를 길게 눌러 복사해 주세요.","튜토리얼을 마친 후 설정에서 ‘친구 · 닉네임’을 여세요.","친구 코드를 입력하고 ‘요청 보내기’를 누르세요. 친구가 수락하면 함께 순위를 겨룰 수 있어요.","App Store에서 확인","Android 출시 예정"],
+    "en": ["You’re invited to Pudding Pop!","Friend code","Copy","Friend code copied.","Press and hold the code to copy it.","Finish the tutorial. Open Settings → Friends & nickname.","Enter the code and tap Send request. Once your friend accepts, compare scores on the friends leaderboard.","Check the App Store","Coming soon to Android"],
+    "ja": ["プリンポップにご招待！","フレンドコード","コピー","コードをコピーしました。","コードを長押ししてコピーしてください。","チュートリアルを終えたら、設定から「フレンド・ニックネーム」を開きます。","コードを入力してフレンド申請を送りましょう。承認されると、フレンドランキングで競えます。","App Storeで確認","Android版は近日公開予定です"],
+    "zh-Hans": ["邀请你来玩布丁消消乐！","好友码","复制","已复制好友码。","请长按好友码复制。","完成教程后，打开“设置”中的“好友与昵称”。","输入好友码并发送好友请求。对方接受后，就能在好友排行榜上一较高下。","在 App Store 查看","Android 版即将推出"],
+    "zh-Hant": ["邀請你來玩布丁消消樂！","好友碼","複製","已複製好友碼。","請長按好友碼進行複製。","完成教學後，開啟「設定」中的「好友與暱稱」。","輸入好友碼並送出好友邀請。對方接受後，就能在好友排行榜上一較高下。","在 App Store 查看","Android 版即將推出"],
+    "fr": ["Une invitation à Pudding Pop !","Code ami","Copier","Code ami copié.","Appuyez longuement sur le code pour le copier.","Terminez le tutoriel, puis ouvrez Paramètres → Amis et pseudo.","Saisissez le code et envoyez une demande. Dès que votre ami accepte, comparez vos scores dans le classement entre amis.","Voir sur l’App Store","Bientôt sur Android"],
+    "de": ["Spiel mit bei Pudding Pop!","Freundescode","Kopieren","Freundescode kopiert.","Halte den Code gedrückt, um ihn zu kopieren.","Schließe das Tutorial ab und öffne Einstellungen → Freunde & Spitzname.","Gib den Code ein und sende eine Freundschaftsanfrage. Sobald sie angenommen wurde, könnt ihr eure Punkte in der Freundesrangliste vergleichen.","Im App Store nachsehen","Bald für Android"],
+    "es": ["¡Te invitan a jugar a Pudding Pop!","Código de amistad","Copiar","Código copiado.","Mantén pulsado el código para copiarlo.","Completa el tutorial y abre Ajustes → Amigos y apodo.","Introduce el código y envía la solicitud. Cuando tu amigo la acepte, podrán comparar puntos en la clasificación de amigos.","Ver en el App Store","Próximamente en Android"]
+  }
+  const byId = name => document.getElementById('invite' + name)
+  const card = byId('Card'), code = byId('Code'), feedback = byId('Result')
+  function locale() {
+    for (const tag of navigator.languages || [navigator.language]) {
+      const language = tag.toLowerCase().split('-')[0]
+      if (language === 'zh') return /-hant\b/i.test(tag) || (!/-hans\b/i.test(tag) && /-(tw|hk|mo)\b/i.test(tag)) ? 'zh-Hant' : 'zh-Hans'
+      if (Object.prototype.hasOwnProperty.call(labels, language)) return language
+    }
+    return 'en'
+  }
+  const lang = locale(), strings = labels[lang]
+  function show() {
+    // Public code only. Never persist it, send it to a server or interpolate it into markup.
+    const key = /^#invite=([A-HJ-NP-Z2-9]{8})$/.exec(location.hash)
+    card.hidden = !key
+    feedback.textContent = ''
+    code.value = key ? key[1] : ''
+    if (!key) return
+    card.lang = lang
+    const [title,label,copy,,,setup,request,store,android] = strings
+    for (const [name,value] of Object.entries({Title:title, Label:label, Copy:copy, Setup:setup,
+      Request:request, Store:store, Android:android})) byId(name).textContent = value
+  }
+  code.addEventListener('click', () => code.select())
+  byId('Copy').addEventListener('click', async () => {
+    const value = code.value
+    if (card.hidden || location.hash !== '#invite=' + value || !/^[A-HJ-NP-Z2-9]{8}$/.test(value)) return
+    try {
+      await navigator.clipboard.writeText(value)
+      if (code.value === value) feedback.textContent = strings[3]
+    } catch {
+      if (code.value !== value) return
+      code.focus()
+      code.select()
+      feedback.textContent = strings[4]
+    }
+  })
+  addEventListener('hashchange', show)
+  show()
+})()
+</script>
+</html>
