@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pudding Pop! · 푸딩팝</title>
-<meta name="description" content="A cozy café puzzle for iPhone. Learn how to pack three matching puddings, get help, or check your privacy choices.">
+<meta name="description" content="Match three puddings and chain two boxes in one tap. Play Pudding Pop! free on iPhone and chase your best score in 60s Crown Chase.">
 <style>
 *{box-sizing:border-box}body{font:17px/1.65 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#fff7e7;color:#4f2a28;margin:0;word-break:keep-all}main{max-width:880px;margin:auto;padding:0 24px 50px}body:before{content:"";display:block;height:23px;background:radial-gradient(circle at 50% 0,#ff8892 21px,transparent 22px) left top/44px 24px repeat-x}
 header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header{padding:28px 0;font-size:15px}header b{font-size:19px}a{color:#006550;font-weight:750;text-underline-offset:4px}h1{font-size:clamp(36px,7.8vw,68px);line-height:1.02;letter-spacing:-.05em;margin:.15em 0;color:#692f30}p{margin:8px 0 16px}article{display:flex;align-items:center;gap:36px;padding:42px 34px;border-radius:35px;background:#ffdec6}article svg{width:32%;flex-shrink:0;border-radius:23%}small{color:#843a35;font-weight:800;letter-spacing:.05em}h2{line-height:1.3;font-size:23px;margin:0 0 12px}
 section{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}section div{border-top:3px solid #edb4a2;padding:20px 4px}section div+div{border-color:#77c1ac}footer{border-top:1px solid #eed2bf;padding-top:22px;font-size:15px}
+article svg{height:auto;aspect-ratio:1}
+.heroActions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 18px;margin:22px 0 4px}
+#download{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;min-height:52px;padding:10px 18px;border-radius:15px;background:#006551;color:#fff;text-decoration:none;line-height:1.3;box-shadow:0 3px 0 #004233}
+#download span+span{font-size:13px;font-weight:650}
+.playReel{font-size:15px}
 @media(max-width:620px){main{padding:0 17px 32px}article{flex-direction:column;text-align:center;padding:23px 20px 14px;gap:15px}article svg{width:145px}section{grid-template-columns:1fr;gap:0}header{padding:20px 0}section div{padding:17px 6px}header b{font-size:16px}nav{gap:10px}}
+@media(max-width:620px){article svg{width:100px}.heroActions{justify-content:center;margin:17px 0 8px}.playReel{display:block}}
 #inviteCard{max-width:530px;box-shadow:0 5px 0 #f0be9e;margin:0 auto 34px;background:#fffefa;border:2px solid #642d33;border-radius:28px;overflow:hidden;word-break:normal;overflow-wrap:anywhere}
 #inviteCard:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 .inviteHead{display:flex;gap:15px;align-items:center;padding:18px 24px;background:#ffe3c3;border-bottom:2px dashed #eab58c}
@@ -143,7 +149,7 @@ section{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}sectio
     </g>
     <path d="M228 312Q256 353 284 312" fill="none" stroke="#44201f" stroke-width="14"/>
   </g>
-</svg><div><small>iPhone · Café puzzle</small><h1>Pudding Pop!</h1><p lang="ko">접시에 딸기가 두 개! 세 번째 딸기를 맨 앞으로 꺼낼 수 있는 줄을 찾아보세요.</p><p>Two strawberries are waiting on your tray. Which column will bring the third to the front?</p></div></article>
+</svg><div><small>iPhone · Café puzzle</small><h1>Pudding Pop!</h1><p lang="ko">푸딩 셋을 모으고 한 수로 두 상자를 터뜨려 보세요.</p><p>Match three puddings and pop two boxes in one tap.</p><div class="heroActions"><a id="download" href="https://apps.apple.com/app/id6847966131"><span>Get it free on iPhone</span><span lang="ko">App Store에서 무료 다운로드</span></a><a class="playReel" href="https://www.instagram.com/puddingpop_official/reel/DhJlQMeBn5B/">Watch the 8-second combo <span aria-hidden="true">↗</span></a></div></div></article>
 <section>
 <div id="ko" lang="ko"><h2>세 개를 모아 한 상자에</h2><p>접시의 두 푸딩과 같은 맛이 줄 맨 앞에 보이면 자동으로 포장돼요. 그 자리에 다음 맛이 나오면 연쇄가 이어져요.</p><p>일반 주문은 천천히 풀어 보세요. 60초 왕좌전에서는 연쇄로 최고 기록에 도전하세요.</p><a href="https://hyyydggxxmeuhgwdyeal.supabase.co/functions/v1/pudding-info/support">로그인·구매·계정 도움말</a></div>
 <div id="en"><h2>Pack a box of three</h2><p>When two puddings on the tray match one at the front of any column, the box packs itself. The next pudding can start a combo.</p><p>Take your time with regular orders or chase a high score in 60s Crown Chase.</p><a href="https://hyyydggxxmeuhgwdyeal.supabase.co/functions/v1/pudding-info/support">Account &amp; purchase support</a></div></section>
